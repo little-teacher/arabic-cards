@@ -26,7 +26,7 @@ window.ARABIC_NUMBERS = [
   ['سَبْعُونَ', 'Seventy', '٧٠'],
   ['ثَمَانُونَ', 'Eighty', '٨٠'],
   ['تِسْعُونَ', 'Ninety', '٩٠'],
-  ['مِائَةٌ', 'One hundred', '١٠٠'],
+  ['مِائَة', 'One hundred', '١٠٠'],
 ].map(([word, meaning, numeral], index) => ({
   word,
   meaning,

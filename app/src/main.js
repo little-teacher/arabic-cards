@@ -5,7 +5,7 @@
   const WORDLIKE_DECKS = ['words', 'colors', 'numbers', 'sentences', 'vocabulary', ...NEW_DECKS];
   const LONGTEXT_DECKS = ['opposites', 'sentences', 'vocabulary'];
   const decks = {
-    words: { cards: window.ARABIC_CARDS, count: 140, label: 'Alphabet', singular: 'word', title: 'Alphabet', arabic: 'الأبجدية العربية', storage: 'arabic-alphabet-last-card' },
+    words: { cards: window.ARABIC_CARDS, count: 140, label: 'Alphabet', singular: 'word', title: 'Alphabet', arabic: 'الْأَبْجَدِيَّةُ الْعَرَبِيَّة', storage: 'arabic-alphabet-last-card' },
     colors: { cards: window.ARABIC_COLORS, count: 12, label: 'Colors', singular: 'color', title: 'Colors', arabic: 'الأَلْوَانُ العَرَبِيَّة', storage: 'arabic-colors-last-card' },
     numbers: { cards: window.ARABIC_NUMBERS, count: 28, label: 'Numbers', singular: 'number', title: 'Numbers', arabic: 'الأَرْقَامُ العَرَبِيَّة', storage: 'arabic-numbers-last-card' },
     opposites: { cards: window.ARABIC_OPPOSITES, count: 20, label: 'Opposites', singular: 'pair', title: 'Opposites', arabic: 'الأَضْدَادُ العَرَبِيَّة', storage: 'arabic-opposites-last-card' },
