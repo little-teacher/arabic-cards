@@ -1,0 +1,4 @@
+# Local-only folders: snapshots and image/font masters are not published.
+backup/
+app-sources/
+original-word-images-512/

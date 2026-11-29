@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C85F55">
+  <meta name="description" content="Arabic picture flashcards for kids: alphabet, vocabulary, verbs, sentences, numbers, colors and more.">
+  <title>Arabic Picture Cards</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preload" href="./fonts/NotoNaskhArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/NotoNaskhArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/QuattrocentoSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/cards.js" defer></script>
+  <script src="./src/colors.js" defer></script>
+  <script src="./src/numbers.js" defer></script>
+  <script src="./src/opposites.js" defer></script>
+  <script src="./src/sentences.js" defer></script>
+  <script src="./src/vocabulary.js" defer></script>
+  <script src="./src/shapes.js" defer></script>
+  <script src="./src/body.js" defer></script>
+  <script src="./src/days.js" defer></script>
+  <script src="./src/feelings.js" defer></script>
+  <script src="./src/verbs.js" defer></script>
+  <script src="./src/main.js" defer></script>
+</head>
+<body>
+  <main class="app" aria-label="Arabic picture flashcards">
+    <div class="viewport" id="viewport">
+      <section class="stage" id="stage" aria-describedby="instructions">
+        <div class="deco deco-ring" aria-hidden="true"><span></span></div>
+        <div class="deco deco-star" aria-hidden="true"></div>
+
+        <article class="card" id="card" aria-label="Current flashcard">
+          <div class="english-kicker">ARABIC ALPHABET</div>
+          <div class="arabic-kicker" lang="ar" dir="rtl">الأبجدية العربية</div>
+          <button class="mode-toggle" id="mode-toggle" type="button" aria-label="Choose a learning deck" aria-expanded="false" aria-controls="deck-menu" title="Choose a deck">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+            <span id="mode-label">ALPHABET</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="deck-menu" id="deck-menu" hidden>
+            <button type="button" data-deck="words"><span>Alphabet</span><span lang="ar" dir="rtl">أَبْجَدِيَّة</span></button>
+            <button type="button" data-deck="colors"><span>Colors</span><span lang="ar" dir="rtl">الأَلْوَان</span></button>
+            <button type="button" data-deck="numbers"><span>Numbers</span><span lang="ar" dir="rtl">الأَرْقَام</span></button>
+            <button type="button" data-deck="opposites"><span>Opposites</span><span lang="ar" dir="rtl">الأَضْدَاد</span></button>
+            <button type="button" data-deck="sentences"><span>Sentences</span><span lang="ar" dir="rtl">الْجُمَل</span></button>
+            <button type="button" data-deck="vocabulary"><span>Vocabulary</span><span lang="ar" dir="rtl">الْمُفْرَدَات</span></button>
+            <button type="button" data-deck="shapes"><span>Shapes</span><span lang="ar" dir="rtl">الْأَشْكَال</span></button>
+            <button type="button" data-deck="body"><span>Body</span><span lang="ar" dir="rtl">الْجِسْم</span></button>
+            <button type="button" data-deck="days"><span>Days</span><span lang="ar" dir="rtl">الْأَيَّام</span></button>
+            <button type="button" data-deck="feelings"><span>Feelings</span><span lang="ar" dir="rtl">الْمَشَاعِر</span></button>
+            <button type="button" data-deck="verbs"><span>Verbs</span><span lang="ar" dir="rtl">الْأَفْعَال</span></button>
+            <div class="menu-divider" role="separator"></div>
+            <button type="button" id="cache-all"><span>Download all cards</span><span lang="ar" dir="rtl">تَحْمِيلُ الْكُلِّ</span></button>
+          </div>
+          <button class="overview-toggle" id="overview-toggle" type="button" aria-label="Choose an Arabic letter" aria-expanded="false" aria-controls="letter-overview" title="Choose a letter">
+            <span id="overview-label">28 LETTERS</span><span aria-hidden="true">▾</span>
+          </button>
+          <button class="shuffle-toggle first-toggle" id="first-toggle" type="button" aria-label="Go back to the first card" title="First card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7V5z"/></svg>
+            <span>START</span>
+          </button>
+          <button class="shuffle-toggle" id="shuffle-toggle" type="button" aria-label="Turn shuffle mode on" aria-pressed="false" title="Shuffle cards">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 5h3c5 0 5 14 10 14h4M16 21h5v-5M4 19h3c2.2 0 3.4-2.4 4.5-5M13.5 9c1.1-2.4 2.1-4 3.5-4h4"/></svg>
+            <span>SHUFFLE</span>
+          </button>
+          <button class="shuffle-toggle view-toggle" id="view-toggle" type="button" aria-label="Card view: normal. Click to switch to picture only" title="Card view: normal (click to change)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="view-toggle-label">NORMAL</span>
+          </button>
+
+          <div class="image-halo">
+            <picture>
+              <source id="picture-webp" type="image/webp">
+              <img id="picture" alt="" width="280" height="270" draggable="false" decoding="async" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="divider" aria-hidden="true"></div>
+
+          <div class="opposites-split" id="opposites-split" hidden>
+            <div class="opp-row">
+              <div class="opp-pic"><img id="opp-top-img" alt="" draggable="false" decoding="async"></div>
+              <div class="opp-text">
+                <div class="opp-word" id="opp-top-word" lang="ar" dir="rtl"></div>
+                <div class="opp-meaning" id="opp-top-meaning"></div>
+              </div>
+            </div>
+            <div class="opp-row">
+              <div class="opp-pic"><img id="opp-bottom-img" alt="" draggable="false" decoding="async"></div>
+              <div class="opp-text">
+                <div class="opp-word" id="opp-bottom-word" lang="ar" dir="rtl"></div>
+                <div class="opp-meaning" id="opp-bottom-meaning"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-name" id="letter-name" lang="ar" dir="rtl">حَرْفُ ألف</div>
+          <div class="letter" id="letter" lang="ar" dir="rtl">أ</div>
+          <div class="arabic-word" id="arabic-word" lang="ar" dir="rtl" aria-live="polite">أَرْنَب</div>
+          <div class="meaning" id="meaning">Rabbit</div>
+          <div class="word-progress" id="word-progress">WORD 1 OF 5</div>
+          <div class="word-dots" id="word-dots" role="group" aria-label="Choose a word for this letter"></div>
+          <span class="deck-progress-label" id="deck-progress-label">0 of 140 cards seen</span>
+          <span class="deck-progress-left" id="deck-progress-left">140 left</span>
+          <div class="counter" id="counter" aria-label="Current card position">Card 001 / 140</div>
+          <div class="deck-progress" id="deck-progress" role="progressbar" aria-label="Deck progress" aria-valuemin="0" aria-valuemax="140" aria-valuenow="0" title="0 of 140 cards seen; 140 left">
+            <div class="deck-progress-fill" id="deck-progress-fill"></div>
+          </div>
+        </article>
+
+        <button class="nav nav-side nav-left" id="prev-word" type="button" aria-label="Previous word" title="Previous word">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="nav nav-side nav-right" id="next-word" type="button" aria-label="Next word" title="Next word">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button class="nav nav-letter nav-up" id="prev-letter" type="button" aria-label="Previous letter" title="Previous letter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10l7-7 7 7M5 17l7-7 7 7"/></svg>
+        </button>
+        <button class="nav nav-letter nav-down" id="next-letter" type="button" aria-label="Next letter" title="Next letter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l7 7 7-7M5 14l7 7 7-7"/></svg>
+        </button>
+        <button class="fullscreen-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen" title="Fullscreen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        </button>
+
+        <section class="resume-prompt" id="resume-prompt" aria-label="Resume your previous card" hidden>
+          <div class="resume-copy">
+            <strong>Welcome back</strong>
+            <span id="resume-label">Resume your previous card</span>
+          </div>
+          <div class="resume-actions">
+            <button class="resume-start" id="resume-start" type="button">Start over</button>
+            <button class="resume-continue" id="resume-continue" type="button">Resume</button>
+          </div>
+        </section>
+
+        <section class="letter-overview" id="letter-overview" role="dialog" aria-modal="true" aria-labelledby="overview-title" hidden>
+          <div class="overview-panel">
+            <div class="overview-header">
+              <div>
+                <h2 id="overview-title">Choose a letter</h2>
+                <p>Jump to the first of its five words.</p>
+              </div>
+              <button class="overview-close" id="overview-close" type="button" aria-label="Close letter selector" title="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="letter-grid" id="letter-grid"></div>
+          </div>
+        </section>
+      </section>
+    </div>
+    <p class="sr-only" id="instructions">Use the left and right arrow keys to change cards and the up and down arrow keys to change letters. Use the selectors and deck menu to choose cards.</p>
+    <p class="sr-only" id="sound-status" role="status" aria-live="polite"></p>
+    <noscript>This flashcard page needs JavaScript to navigate between cards.</noscript>
+  </main>
+</body>
+</html>

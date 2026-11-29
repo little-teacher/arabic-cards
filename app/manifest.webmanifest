@@ -1,0 +1,24 @@
+{
+  "name": "Arabic Picture Cards",
+  "short_name": "Arabic Cards",
+  "description": "Arabic picture flashcards for kids: alphabet, vocabulary, verbs, sentences, numbers, colors and more.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBEAE5",
+  "theme_color": "#C85F55",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
