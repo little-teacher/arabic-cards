@@ -198,6 +198,13 @@
     try { localStorage.setItem(viewedKey(), JSON.stringify([...viewed])); } catch (_) {}
     paintProgress();
   }
+  // A deliberate jump (overview menu, START, Home) restarts the run from that
+  // card: progress then matches the position instead of an older, fuller count.
+  function syncViewedTo(cardIndex) {
+    viewed = new Set(Array.from({ length: cardIndex + 1 }, (_, seenIndex) => seenIndex));
+    try { localStorage.setItem(viewedKey(), JSON.stringify([...viewed])); } catch (_) {}
+    paintProgress();
+  }
 
   function enableShuffle() {
     const remaining = cards.map((_, cardIndex) => cardIndex).filter((cardIndex) => cardIndex !== index);
@@ -515,6 +522,7 @@
     // START and Home always return to normal navigation from card one;
     // keeping the old shuffle position here can leave Next wrongly disabled.
     disableShuffle();
+    syncViewedTo(0);
     render(0);
   }
 
@@ -587,7 +595,9 @@
       button.addEventListener('click', () => {
         closeOverview();
         disableShuffle();
-        render(mode === 'words' ? data.letterIndex * 5 : data.letterIndex);
+        const target = mode === 'words' ? data.letterIndex * 5 : data.letterIndex;
+        syncViewedTo(target);
+        render(target);
       });
       letterGrid.append(button);
     }

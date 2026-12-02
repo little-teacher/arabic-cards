@@ -1,4 +1,4 @@
-const CACHE = 'arabic-alphabet-cards-v57';
+const CACHE = 'arabic-alphabet-cards-v58';
 // App shell only: precached at install so the first visit stays light.
 const CORE = [
   './',

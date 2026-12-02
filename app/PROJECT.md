@@ -8,7 +8,7 @@ A kid-friendly, offline-capable Arabic flashcard web app. Plain HTML/CSS/JS — 
 - **Three card views** — normal, word only, or picture only with the English meaning retained for recall practice
 - **Deck menu** with per-deck resume (remembers where you left off, per deck)
 - **Shuffle mode** — random order through a deck, with a fresh progress run each time
-- **Progress bar** on every card showing unique cards seen vs. remaining, including during rapid navigation (per deck, persisted in `localStorage`; resets on each new shuffle run), with explicit seen/left labels and a separate current-card counter
+- **Progress bar** on every card showing unique cards seen vs. remaining, including during rapid navigation (per deck, persisted in `localStorage`; resets on each new shuffle run; jumping with the overview menu, START or `Home` restarts the count from the chosen card so the bar matches the position), with explicit seen/left labels and a separate current-card counter
 - **START button** (and `Home` key) to jump back to the first card of any deck
 - **Overview grid** to jump directly to any card
 - **"Download all cards" button** in the deck menu — caches all 754 assets for fully offline, instant use, with live progress

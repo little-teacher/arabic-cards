@@ -72,7 +72,7 @@ window.ARABIC_SENTENCES = [
   ['الرَّجُلُ يَصْطَادُ السَّمَكَ', 'The man is fishing', 'man-fishing'],
   ['يَحْصُدُ الْفَلَّاحُ الْقَمْحَ', 'The farmer is harvesting wheat', 'farmer-harvest'],
   ['الطَّبَّاخُ يُزَيِّنُ الْكَعْكَ', 'The chef is decorating the cake', 'chef-cake'],
-  ['الطِّفْلُ يُفَرِّشُ أَسْنَانَهُ', 'The child is brushing his teeth', 'child-teeth'],
+  ['الطِّفْلُ يَغْسِلُ أَسْنَانَهُ', 'The child is brushing his teeth', 'child-teeth'],
   ['يَمْشِي الْوَلَدُ إِلَى الْمَدْرَسَةِ', 'The boy is walking to school', 'boy-school'],
   ['الْبِنْتُ تُسَاعِدُ أُمَّهَا', 'The girl is helping her mother', 'girl-help'],
   ['الْمُسْتَكْشِفُ يَنْظُرُ بِالْمِنْظَارِ', 'The explorer is looking through binoculars', 'explorer-binoculars'],
